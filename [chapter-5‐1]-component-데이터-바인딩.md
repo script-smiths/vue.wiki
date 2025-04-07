@@ -39,6 +39,7 @@ export default {
 </script>
 ```
 - 실제 HTML 로 출력하려면 v-html 디렉티브를 사용해야 한다.
+
 ![image](https://github.com/user-attachments/assets/5bcc4a63-333a-409f-bf91-e25441b702db)
 
 ### Form 입력 데이터 바인딩
