@@ -91,6 +91,80 @@ export default {
 > v-if 의 경우 toggle 이 일어날 때, 실제로 블록을 생성했다가 삭제했다가 하기 때문에 더 많은 자원을 사용하게 된다. 따라서 해당 html 블록이 화면 내에서 자주 toggle 되는 경우에는 v-show 를 사용하는 것이 좋다.
 
 ## 5.7 이벤트 처리(v-on)
+vue 컴포넌트에서 이벤트를 처리할 때는 v-on (@) 디렉티브를 사용한다.
 
-## 5.8 computed, watch
+### 🔖  클릭 이벤트(v-on:click)
+- `@click="메소드명"` 으로 사용한다.
+- 클릭 이벤트 발생 시 여러 개의 함수를 호출하고 싶다면 `@click="one, two()"` 이렇게 사용하면 된다.
 
+```vue
+<template>
+  <div>
+    <button type="button" @click="increaseCounter">Add 1</button>
+    <p>The counter is : {{counter}} </p>
+  </div>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      counter: 0
+    };
+  },
+  methods: {
+    increaseCounter(){
+      this.counter = this.counter + 1;
+    }
+  }
+}
+</script>
+```
+
+### 🔖  Change 이벤트
+- `@change="메소드명"` 으로 사용한다.
+- html select 태그에서 자주 사용함.
+  - option 이 변경될 때마다 change 이벤트가 발생한다.
+
+```vue
+<template>
+  <select v-model="selectedValue" @change="changeSelect">
+    <option value="서울">서울</option>
+    <option value="부산">부산</option>
+    <option value="제주">제주</option>
+  </select>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      selectedValue: ''
+    };
+  },
+  methods: {
+    changeSelect(){
+      alert(this.selectedValue);
+    }
+  }
+}
+</script>
+```
+
+### 🔖  Key 이벤트
+- 사용자로부터 키가 입력되었는지 감지하는 이벤트
+
+다음과 같이 엔터키가 입력되었을 때 이벤트를 적용할 수 있다.
+
+`<input @keyup.enter="submit" />`
+
+엔터키 이외에도 다음과 같은 key 이벤트를 제공한다.
+|key|
+|------|
+|`.enter`|
+|`.tab`|
+|`delete`|
+|`.esc`|
+|`.space`|
+|`.up`|
+|`.down`|
+|`.left`|
+|`.right`|
